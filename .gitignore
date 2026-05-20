@@ -1,0 +1,10 @@
+.idea/
+bin/
+obj/
+
+playwright-report/
+test-results/
+
+*.user
+*.suo
+*.DS_Store
