@@ -20,12 +20,21 @@ public class LoginPage
 
     private ILocator LoginButton =>
         _page.GetByRole(AriaRole.Button, new() { Name = "Login" });
-
+    
     public async Task Open()
     {
         await _page.GotoAsync(TestSettings.BaseUrl);
+        await AssertPageLoaded();
     }
 
+    private async Task AssertPageLoaded()
+    {
+        await Assertions.Expect(_page).ToHaveURLAsync(TestSettings.BaseUrl);
+        await Assertions.Expect(UsernameInput).ToBeVisibleAsync();
+        await Assertions.Expect(PasswordInput).ToBeVisibleAsync();
+        await Assertions.Expect(LoginButton).ToBeVisibleAsync();
+    }
+    
     public async Task Login(string username, string password)
     {
         await UsernameInput.FillAsync(username);

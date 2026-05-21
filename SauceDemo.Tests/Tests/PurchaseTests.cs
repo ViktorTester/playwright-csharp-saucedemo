@@ -1,16 +1,19 @@
-using Microsoft.Playwright.NUnit;
+using Allure.NUnit.Attributes;
+using SauceDemo.Tests.Base;
 using SauceDemo.Tests.Config;
 using SauceDemo.Tests.Pages;
 using SauceDemo.Tests.TestData;
 
 namespace SauceDemo.Tests.Tests;
 
-public class 
-    PurchaseTShirtTests : PageTest
+public class PurchaseTShirtTests : BaseUiTest
 {
     private const string ProductName = "Sauce Labs Bolt T-Shirt";
 
     [Test]
+    [AllureSeverity(Allure.Net.Commons.SeverityLevel.critical)]
+    [AllureStory("Standard user can purchase a T-shirt")]
+    [AllureDescription("Verifies that a standard user can login, add a T-shirt to the cart, complete checkout, and see order confirmation.")] 
     public async Task Standard_User_Can_Purchase_T_Shirt()
     {
 

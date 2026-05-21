@@ -1,5 +1,4 @@
 using Microsoft.Playwright;
-using Microsoft.Playwright.NUnit;
 
 namespace SauceDemo.Tests.Pages;
 
@@ -21,7 +20,7 @@ public class InventoryPage
     private ILocator ShoppingCartLink =>
         _page.Locator(".shopping_cart_link");
 
-    public ILocator ProductCard(string productName) =>
+    private ILocator ProductCard(string productName) =>
         _page.Locator(".inventory_item")
             .Filter(new() { HasText = productName });
 
