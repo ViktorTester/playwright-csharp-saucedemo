@@ -1,10 +1,21 @@
+# IDE files
 .idea/
+*.user
+*.suo
+
+# OS files
+.DS_Store
+
+# .NET build output
 bin/
 obj/
 
+# Playwright and test artifacts
+TestResults/
 playwright-report/
 test-results/
 
-*.user
-*.suo
-*.DS_Store
+# Allure generated output
+allure-results/
+allure-report/
+allure/
