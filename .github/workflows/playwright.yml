@@ -55,7 +55,7 @@ jobs:
 
       - name: Generate Allure report
         if: always()
-        run: allure generate SauceDemo.Tests/allure-results --clean -o SauceDemo.Tests/allure-report
+        run: allure generate SauceDemo.Tests/bin/Release/net10.0/allure-results --clean -o SauceDemo.Tests/allure-report
 
       - name: Upload Allure report
         if: always()
@@ -69,14 +69,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: allure-results
-          path: SauceDemo.Tests/allure-results
+          path: SauceDemo.Tests/bin/Release/net10.0/allure-results
 
       - name: Upload Playwright traces and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-artifacts
-          path: SauceDemo.Tests/TestResults
+          path: SauceDemo.Tests/bin/Release/net10.0/TestResults
 
       - name: Upload NUnit test results
         if: always()
