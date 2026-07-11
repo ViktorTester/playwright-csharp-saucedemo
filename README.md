@@ -58,12 +58,19 @@ Thank you for your order!
 - Page Object Model
 - GitHub Actions
 - Allure Report
+- Playwright MCP for AI-assisted browser inspection
 
 ---
 
 ## Project Structure
 
 ```text
+.ai/
+  playwright-mcp-instructions.md
+
+.vscode/
+  mcp.json
+
 SauceDemo.Tests/
   Base/
     BaseUiTest.cs
@@ -90,6 +97,12 @@ SauceDemo.slnx
 README.md
 ```
 
+Note:
+
+- `.ai/playwright-mcp-instructions.md` contains project-specific rules for AI-assisted work.
+- `.vscode/mcp.json` contains the Playwright MCP server configuration for VS Code.
+- If Cursor is used, `.cursor/mcp.json` can be added separately.
+
 ---
 
 ## Prerequisites
@@ -100,6 +113,7 @@ Install the following tools:
 - .NET SDK
 - Git
 - PowerShell
+- Node.js 18 or higher, required for Playwright MCP
 - Allure Commandline, optional for local report generation
 
 Check .NET installation:
@@ -118,6 +132,12 @@ Check PowerShell installation:
 
 ```bash
 pwsh --version
+```
+
+Check Node.js installation:
+
+```bash
+node --version
 ```
 
 If PowerShell is not installed on macOS, install it with Homebrew:
@@ -201,6 +221,152 @@ To run with Release configuration:
 ```bash
 SAUCE_USERNAME=standard_user SAUCE_PASSWORD=secret_sauce dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --configuration Release
 ```
+
+---
+
+## Playwright MCP Workflow
+
+Playwright MCP is used in this project as an AI-assisted browser exploration tool.
+
+It helps inspect the application through accessibility snapshots, validate locators, compare the current UI with existing Page Objects, and propose improvements for Playwright .NET tests.
+
+Playwright MCP does not replace the existing C# test framework. The source of truth remains the C# Playwright .NET code.
+
+### Usage Rules
+
+Before suggesting test changes, the AI assistant should:
+
+1. Use Playwright MCP to navigate to the target page.
+2. Inspect the page using accessibility snapshots.
+3. Identify visible user-facing elements.
+4. Recommend Playwright .NET locators.
+5. Map each action or assertion to the correct Page Object.
+6. Explain locator stability risks.
+7. Propose changes grouped by file.
+
+The assistant must not modify files unless explicitly asked.
+
+### Project AI Instructions
+
+Project-specific AI rules are stored in:
+
+```text
+.ai/playwright-mcp-instructions.md
+```
+
+Use these rules whenever asking the AI assistant to inspect pages or suggest code changes.
+
+### MCP Tooling Scripts
+
+This repository includes `package.json` only for local MCP/tooling commands.
+
+It does not replace the C# Playwright .NET test framework.
+
+Available scripts:
+
+```bash
+npm run mcp
+npm run mcp:headed
+npm run mcp:help
+npm run test:dotnet
+npm run test:dotnet:project
+```
+
+Use npm run mcp:help to verify that Playwright MCP can be started locally.
+Use dotnet test as the primary test execution command.
+
+### First MCP Prompt
+
+Use this prompt to verify that MCP is connected correctly:
+
+```text
+Use the project rules from .ai/playwright-mcp-instructions.md.
+
+Use Playwright MCP to navigate to https://www.saucedemo.com/.
+Inspect the login page using accessibility snapshots.
+Do not modify files yet.
+
+Return:
+1. visible page objects,
+2. recommended Playwright .NET locators,
+3. risks for test stability,
+4. which existing Page Object should own each action,
+5. whether LoginPage.cs needs changes.
+```
+
+### Existing Page Object Review Prompt
+
+Use this prompt when comparing the live page with existing Page Objects:
+
+```text
+Use the project rules from .ai/playwright-mcp-instructions.md.
+
+Use Playwright MCP to inspect https://www.saucedemo.com/ with accessibility snapshots.
+Compare the discovered page objects with the existing C# Page Object files.
+
+Do not modify files.
+
+Return:
+1. locators that are already good,
+2. locators that should be improved,
+3. missing assertions,
+4. missing Page Object methods,
+5. recommended changes grouped by file.
+```
+
+### Safe Implementation Prompt
+
+Use this prompt only when file changes are allowed:
+
+```text
+Use the project rules from .ai/playwright-mcp-instructions.md.
+
+Use Playwright MCP to inspect the relevant page first.
+Then update only the required C# files.
+
+Rules:
+- use Playwright .NET syntax,
+- keep Page Object Model,
+- avoid hard waits,
+- prefer role/label/placeholder/data-test locators,
+- keep tests business-readable,
+- do not change unrelated files.
+
+After changes, summarize:
+1. files changed,
+2. why each change was made,
+3. how to run the affected tests.
+```
+
+### Recommended Workflow
+
+1. Ask the AI assistant to inspect the page with MCP.
+2. Ask for observed UI elements and recommended C# locators.
+3. Ask the assistant to compare findings with existing Page Objects.
+4. Review proposed changes before implementation.
+5. Apply one logical change at a time.
+6. Run affected tests locally.
+7. Commit only reviewed code and useful documentation.
+
+### What MCP Should Improve
+
+MCP should help with:
+
+- validating locators against the real UI
+- discovering better accessible locators
+- identifying missing page readiness assertions
+- checking whether Page Objects own the correct actions
+- improving test stability before implementation
+- reducing guesswork when updating tests
+
+MCP should not be used to:
+
+- blindly generate tests
+- bypass Page Object Model
+- introduce hard waits
+- add broad retries to hide flaky tests
+- rewrite the framework without a clear reason
+- convert the project from C# to TypeScript
 
 ---
 
@@ -327,4 +493,25 @@ This project follows practical UI automation principles:
 - explicit test steps and expected outcomes
 - reproducible defect evidence through traces, screenshots, and reports
 - CI/CD execution through GitHub Actions
+- Playwright MCP usage for controlled UI inspection before code changes
 
+---
+
+## Repository Hygiene
+
+Generated artifacts and local IDE files should not be committed.
+
+Keep the repository focused on source code, configuration, documentation, and CI files.
+
+Do not commit:
+
+- `bin/`
+- `obj/`
+- `TestResults/`
+- `allure-results/`
+- `allure-report/`
+- `.idea/`
+- `.DS_Store`
+- `._*`
+
+If these files appear locally, remove them and make sure `.gitignore` covers them.
