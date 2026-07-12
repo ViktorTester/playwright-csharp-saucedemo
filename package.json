@@ -5,6 +5,8 @@
   "description": "Tooling scripts for SauceDemo C# Playwright automation project",
   "scripts": {
     "mcp": "npx -y @playwright/mcp@latest --isolated --browser=chrome",
+    "mcp:isolated": "npx -y @playwright/mcp@latest --isolated --browser=chrome",
+    "mcp:persistent": "npx -y @playwright/mcp@latest --browser=chrome --user-data-dir=.mcp/browser-profile",
     "mcp:headed": "npx -y @playwright/mcp@latest --isolated --browser=chrome --headless=false",
     "mcp:help": "npx -y @playwright/mcp@latest --help",
     "test:dotnet": "dotnet test",
@@ -19,6 +21,6 @@
     "automation",
     "saucedemo"
   ],
-  "author": "Viktor K.",
+  "author": "",
   "license": "UNLICENSED"
 }

@@ -67,6 +67,7 @@ Thank you for your order!
 ```text
 .ai/
   playwright-mcp-instructions.md
+  playwright-mcp-task-templates.md
 
 .vscode/
   mcp.json
@@ -256,6 +257,22 @@ Project-specific AI rules are stored in:
 
 Use these rules whenever asking the AI assistant to inspect pages or suggest code changes.
 
+### MCP Browser State
+
+Use isolated MCP sessions by default.
+
+The recommended MCP mode for this project is:
+
+```text
+--isolated
+This keeps browser inspection reproducible because cookies, localStorage, and previous login state are not reused between MCP sessions.
+
+Persistent browser profiles should not be used for login or checkout flow analysis unless explicitly needed.
+
+For this project, the expected MCP workflow is:
+clean browser state -> inspect page -> recommend C# locators -> map actions to Page Objects -> propose changes
+```
+
 ### MCP Tooling Scripts
 
 This repository includes `package.json` only for local MCP/tooling commands.
@@ -390,6 +407,25 @@ A trace can be opened with:
 ```bash
 pwsh SauceDemo.Tests/bin/Debug/net10.0/playwright.ps1 show-trace <path-to-trace.zip>
 ```
+## MCP Task Templates
+
+Reusable task prompts are stored in:
+```text
+.ai/playwright-mcp-task-templates.md
+```
+
+Use them for structured review of:
+```text
+- LoginPage.cs
+- InventoryPage.cs
+- CartPage.cs
+- CheckoutPage.cs
+- full purchase flow
+- failing tests
+- locator quality
+- assertion quality
+```
+
 
 ---
 

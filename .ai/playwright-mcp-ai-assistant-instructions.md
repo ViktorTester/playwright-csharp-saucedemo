@@ -38,6 +38,28 @@ Before proposing code changes:
 
 ---
 
+## MCP Browser State Rules
+
+Use isolated MCP sessions by default.
+
+Preferred MCP mode:
+
+```text
+--isolated
+Reason:
+- clean browser state for each session
+- no dependency on previous cookies or localStorage
+- login flow remains testable
+- page inspection is reproducible
+- safer for AI-assisted analysis
+
+Do not use persistent browser profiles unless explicitly requested.
+
+Persistent profiles may hide authentication issues because the browser can already be logged in.
+
+For this project, inspect login and checkout flows from a clean browser state unless the task explicitly requires an existing session.
+```
+
 ## Code Generation Rules
 
 Always generate C# Playwright .NET code.
@@ -350,3 +372,25 @@ When working on this project:
 - prefer maintainability over cleverness
 - optimize for stable CI execution
 - avoid speculative changes not supported by MCP inspection or existing code
+
+
+---
+
+## Task Templates
+
+Reusable task prompts are stored in:
+```text
+.ai/playwright-mcp-task-templates.md
+```
+
+Use them for structured review of:
+```text
+- LoginPage.cs
+- InventoryPage.cs
+- CartPage.cs
+- CheckoutPage.cs
+- full purchase flow
+- failing tests
+- locator quality
+- assertion quality
+```
