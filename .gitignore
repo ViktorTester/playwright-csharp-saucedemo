@@ -57,3 +57,6 @@ pnpm-debug.log*
 
 # Rider local settings
 *.DotSettings.user
+
+# MCP local browser profile
+.mcp/

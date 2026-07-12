@@ -20,16 +20,20 @@ public class LoginPage
 
     private ILocator LoginButton =>
         _page.GetByRole(AriaRole.Button, new() { Name = "Login" });
-    
+
+    private ILocator ErrorMessage =>
+        _page.Locator("[data-test='error']");
+
     public async Task Open()
     {
         await _page.GotoAsync(TestSettings.BaseUrl);
         await AssertPageLoaded();
     }
 
-    private async Task AssertPageLoaded()
+    public async Task AssertPageLoaded()
     {
         await Assertions.Expect(_page).ToHaveURLAsync(TestSettings.BaseUrl);
+        await Assertions.Expect(_page).ToHaveTitleAsync("Swag Labs");
         await Assertions.Expect(UsernameInput).ToBeVisibleAsync();
         await Assertions.Expect(PasswordInput).ToBeVisibleAsync();
         await Assertions.Expect(LoginButton).ToBeVisibleAsync();
@@ -41,5 +45,11 @@ public class LoginPage
         await PasswordInput.FillAsync(password);
 
         await LoginButton.ClickAsync();
+    }
+
+    public async Task AssertLoginError(string expectedMessage)
+    {
+        await Assertions.Expect(ErrorMessage).ToBeVisibleAsync();
+        await Assertions.Expect(ErrorMessage).ToContainTextAsync(expectedMessage);
     }
 }
